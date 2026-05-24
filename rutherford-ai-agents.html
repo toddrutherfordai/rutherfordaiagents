@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rutherford AI Agents — Consulting Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@100;200;300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:        #0b0812;
+    --surface:   #120f1e;
+    --surface2:  #1a1528;
+    --surface3:  #211c33;
+    --purple:    #7c3aed;
+    --purple-mid:#9d5cf6;
+    --purple-lt: #c4a0ff;
+    --glow:      rgba(124,58,237,0.35);
+    --text:      #e8e2f5;
+    --muted:     rgba(232,226,245,0.5);
+    --border:    rgba(124,58,237,0.22);
+    --rule:      rgba(196,160,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 10vw 10vw 8vw;
+    position: relative;
+    background: var(--bg);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 70% 55% at 75% 35%, rgba(124,58,237,0.22) 0%, transparent 65%),
+      radial-gradient(ellipse 40% 40% at 15% 80%, rgba(76,29,149,0.18) 0%, transparent 60%),
+      repeating-linear-gradient(0deg, transparent, transparent 59px, rgba(124,58,237,0.04) 60px);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 200; font-size: 0.72rem;
+    letter-spacing: 0.38em; text-transform: uppercase;
+    color: var(--purple-lt); margin-bottom: 2.5rem;
+    animation: fadeUp 0.9s ease both;
+  }
+  .hero h1 {
+    font-size: clamp(3rem, 7vw, 6.5rem); font-weight: 300;
+    line-height: 1.05; color: var(--text); max-width: 16ch;
+    animation: fadeUp 1s 0.15s ease both;
+  }
+  .hero h1 em {
+    font-style: italic; color: var(--purple-lt);
+    text-shadow: 0 0 40px rgba(196,160,255,0.4);
+  }
+  .hero-sub {
+    margin-top: 2.5rem; font-size: 1.15rem; font-weight: 300;
+    color: var(--muted); max-width: 52ch; line-height: 1.75;
+    animation: fadeUp 1s 0.3s ease both;
+  }
+  .hero-rule {
+    width: 60px; height: 1px;
+    background: linear-gradient(90deg, var(--purple), transparent);
+    margin: 3rem 0 2rem; animation: fadeUp 1s 0.45s ease both;
+  }
+  .hero-tagline {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 100;
+    font-size: 0.68rem; letter-spacing: 0.28em; text-transform: uppercase;
+    color: rgba(196,160,255,0.5); animation: fadeUp 1s 0.55s ease both;
+  }
+  .atom-badge {
+    position: absolute; bottom: 8vw; right: 10vw;
+    width: 140px; height: 140px; opacity: 0.22;
+    animation: spin 30s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* SHARED */
+  section { padding: 7rem 10vw; }
+  .section-label {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 0.65rem; letter-spacing: 0.38em; text-transform: uppercase;
+    color: var(--purple-mid); margin-bottom: 1.8rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::after {
+    content: ''; flex: 1; max-width: 40px; height: 1px;
+    background: var(--purple-mid); opacity: 0.4;
+  }
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.4rem); font-weight: 300;
+    line-height: 1.15; max-width: 22ch;
+  }
+
+  /* INTRO */
+  .intro {
+    background: var(--surface);
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: start;
+  }
+  .intro h2 { color: var(--text); }
+  .intro-body p { font-size: 1.05rem; color: var(--muted); margin-bottom: 1.4rem; font-weight: 300; }
+  .intro-body p strong { color: var(--purple-lt); font-weight: 400; }
+
+  /* SERVICES */
+  .services { background: var(--surface2); }
+  .services-grid {
+    margin-top: 4rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px; background: var(--border); border: 1px solid var(--border);
+  }
+  .service-card {
+    padding: 2.8rem 2.4rem; background: var(--surface2);
+    position: relative; overflow: hidden;
+    transition: background 0.35s ease; cursor: default;
+  }
+  .service-card::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 2px; height: 0;
+    background: linear-gradient(180deg, var(--purple), var(--purple-lt));
+    transition: height 0.45s ease;
+  }
+  .service-card:hover { background: var(--surface3); }
+  .service-card:hover::before { height: 100%; }
+  .service-icon { font-size: 1.4rem; margin-bottom: 1.4rem; color: var(--purple-mid); }
+  .service-card h3 {
+    font-size: 1.18rem; font-weight: 400;
+    margin-bottom: 0.9rem; color: var(--purple-lt); letter-spacing: 0.02em;
+  }
+  .service-card p { font-size: 0.93rem; color: var(--muted); font-weight: 300; line-height: 1.75; }
+
+  /* APPROACH */
+  .approach { background: var(--bg); }
+  .approach-steps {
+    margin-top: 4rem;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 3rem; counter-reset: steps;
+  }
+  .step { counter-increment: steps; position: relative; padding-top: 1.5rem; }
+  .step::before {
+    content: counter(steps, decimal-leading-zero);
+    font-family: 'Josefin Sans', sans-serif; font-weight: 100;
+    font-size: 0.65rem; letter-spacing: 0.2em; color: var(--purple-mid);
+    display: block; margin-bottom: 1.2rem;
+  }
+  .step::after {
+    content: ''; position: absolute; top: 0; left: 0;
+    width: 28px; height: 1px; background: var(--purple);
+  }
+  .step h4 { font-size: 1.1rem; font-weight: 400; margin-bottom: 0.7rem; color: var(--text); }
+  .step p { font-size: 0.92rem; color: var(--muted); font-weight: 300; line-height: 1.7; }
+
+  /* DOMAINS */
+  .domains { background: var(--surface); }
+  .domain-list { margin-top: 4rem; display: flex; flex-direction: column; }
+  .domain-item {
+    display: grid; grid-template-columns: 3fr 5fr;
+    gap: 3rem; align-items: center;
+    padding: 2.5rem 0; border-bottom: 1px solid var(--rule);
+    transition: padding-left 0.3s ease;
+  }
+  .domain-item:first-child { border-top: 1px solid var(--rule); }
+  .domain-item:hover { padding-left: 1.2rem; }
+  .domain-name { display: flex; align-items: center; gap: 1.2rem; }
+  .domain-name span.icon { font-size: 1.3rem; color: var(--purple-mid); }
+  .domain-name h3 { font-size: 1.3rem; font-weight: 300; color: var(--purple-lt); }
+  .domain-desc { font-size: 0.95rem; color: var(--muted); font-weight: 300; line-height: 1.75; }
+
+  /* CONTACT FORM */
+  .contact { background: var(--surface2); }
+  .contact-inner {
+    margin-top: 4rem;
+    display: grid; grid-template-columns: 1fr 1.6fr;
+    gap: 5rem; align-items: start;
+  }
+  .contact-info h3 { font-size: 1.5rem; font-weight: 300; color: var(--text); margin-bottom: 1.2rem; }
+  .contact-info p { font-size: 1rem; color: var(--muted); font-weight: 300; line-height: 1.75; margin-bottom: 2.5rem; }
+  .contact-detail { display: flex; flex-direction: column; gap: 1rem; }
+  .contact-detail-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+    font-size: 0.92rem; color: var(--muted);
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200; letter-spacing: 0.06em;
+  }
+  .contact-detail-item .detail-icon { color: var(--purple-mid); font-size: 1rem; flex-shrink: 0; }
+
+  /* Form fields */
+  .advisory-form { display: flex; flex-direction: column; gap: 1.6rem; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
+  .field { display: flex; flex-direction: column; gap: 0.55rem; }
+  .field label {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 0.62rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--purple-lt);
+  }
+  .field input,
+  .field select,
+  .field textarea {
+    background: var(--surface3); border: 1px solid var(--border);
+    color: var(--text); font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 1rem; font-weight: 300; padding: 0.85rem 1.1rem;
+    outline: none; width: 100%; border-radius: 2px;
+    appearance: none; -webkit-appearance: none;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .field input::placeholder, .field textarea::placeholder {
+    color: rgba(232,226,245,0.22);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus {
+    border-color: var(--purple);
+    box-shadow: 0 0 0 3px rgba(124,58,237,0.18);
+  }
+  .field select option { background: var(--surface3); color: var(--text); }
+  .field textarea { resize: vertical; min-height: 130px; line-height: 1.6; }
+
+  /* Checkboxes */
+  .checkbox-group { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 0.2rem; }
+  .checkbox-label {
+    display: flex; align-items: center; gap: 0.85rem;
+    cursor: pointer; font-size: 0.95rem; color: var(--muted);
+    font-weight: 300; user-select: none; transition: color 0.2s;
+  }
+  .checkbox-label:hover { color: var(--text); }
+  .checkbox-label input[type="checkbox"] {
+    width: 16px; height: 16px; appearance: none; -webkit-appearance: none;
+    background: var(--surface3); border: 1px solid var(--border);
+    border-radius: 2px; flex-shrink: 0; position: relative; cursor: pointer;
+    padding: 0; transition: background 0.2s, border-color 0.2s;
+  }
+  .checkbox-label input[type="checkbox"]:checked {
+    background: var(--purple); border-color: var(--purple);
+  }
+  .checkbox-label input[type="checkbox"]:checked::after {
+    content: ''; position: absolute; top: 2px; left: 4px;
+    width: 5px; height: 9px;
+    border: 1.5px solid white; border-top: none; border-left: none;
+    transform: rotate(45deg);
+  }
+
+  /* Submit */
+  .submit-row { display: flex; align-items: center; gap: 2rem; margin-top: 0.5rem; }
+  .btn-submit {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 300;
+    font-size: 0.7rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--text); background: var(--purple); border: 1px solid var(--purple);
+    padding: 1.1rem 3rem; cursor: pointer; border-radius: 2px;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  .btn-submit:hover {
+    background: var(--purple-mid); border-color: var(--purple-mid);
+    box-shadow: 0 0 28px rgba(124,58,237,0.45);
+  }
+  .form-note {
+    font-family: 'Josefin Sans', sans-serif; font-weight: 100;
+    font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase;
+    color: rgba(196,160,255,0.35);
+  }
+
+  /* Success */
+  .form-success {
+    display: none; padding: 2.5rem;
+    background: rgba(124,58,237,0.08);
+    border: 1px solid var(--border); border-radius: 4px; text-align: center;
+  }
+  .form-success h4 { font-size: 1.4rem; font-weight: 300; color: var(--purple-lt); margin-bottom: 0.8rem; }
+  .form-success p { font-size: 0.95rem; color: var(--muted); font-weight: 300; }
+
+  /* CTA */
+  .cta {
+    background: var(--bg); text-align: center;
+    padding: 8rem 10vw; position: relative; overflow: hidden;
+  }
+  .cta::before {
+    content: ''; position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, rgba(124,58,237,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .cta h2 { margin: 1.5rem auto 2rem; text-align: center; color: var(--text); }
+  .cta p { max-width: 52ch; margin: 0 auto 3.5rem; color: var(--muted); font-size: 1.05rem; font-weight: 300; }
+  .btn {
+    display: inline-block;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 300;
+    font-size: 0.7rem; letter-spacing: 0.32em; text-transform: uppercase;
+    text-decoration: none; color: var(--text); background: transparent;
+    padding: 1.2rem 3rem; border: 1px solid var(--purple); border-radius: 2px;
+    transition: background 0.3s, box-shadow 0.3s;
+  }
+  .btn:hover { background: var(--purple); box-shadow: 0 0 30px rgba(124,58,237,0.4); }
+
+  /* FOOTER */
+  footer {
+    background: var(--surface); border-top: 1px solid var(--border);
+    color: rgba(232,226,245,0.32); padding: 3rem 10vw;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+    font-family: 'Josefin Sans', sans-serif; font-weight: 200;
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+  }
+  footer strong { color: var(--purple-lt); font-weight: 300; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .intro, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .form-row { grid-template-columns: 1fr; }
+    .domain-item { grid-template-columns: 1fr; gap: 0.8rem; }
+    footer { flex-direction: column; text-align: center; }
+  }
+  @media (max-width: 600px) {
+    .submit-row { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-eyebrow">Rutherford AI Agents</p>
+  <h1>Intelligent Workflows.<br><em>Engineered for</em><br>the Modern Enterprise.</h1>
+  <div class="hero-rule"></div>
+  <p class="hero-sub">We advise and build AI agent systems that transform how businesses communicate, sell, manufacture, and perceive their world — end to end, domain by domain.</p>
+  <p class="hero-tagline">Consulting &amp; Advisory Services &mdash; AI Agent Workflow Architecture</p>
+  <svg class="atom-badge" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="100" cy="100" rx="90" ry="35" stroke="#9d5cf6" stroke-width="1.2"/>
+    <ellipse cx="100" cy="100" rx="90" ry="35" stroke="#9d5cf6" stroke-width="1.2" transform="rotate(60 100 100)"/>
+    <ellipse cx="100" cy="100" rx="90" ry="35" stroke="#9d5cf6" stroke-width="1.2" transform="rotate(120 100 100)"/>
+    <circle cx="100" cy="100" r="7" fill="#9d5cf6"/>
+  </svg>
+</section>
+
+<!-- INTRO -->
+<section class="intro">
+  <div>
+    <p class="section-label">Who We Are</p>
+    <h2>A New Kind of AI Consultancy</h2>
+  </div>
+  <div class="intro-body">
+    <p><strong>Rutherford AI Agents</strong> is a specialist consulting firm helping organizations design, architect, and deploy intelligent AI agent workflows across the full operational spectrum — from the inbox to the factory floor to immersive Mixed Reality environments.</p>
+    <p>We sit at the intersection of <strong>strategy and implementation</strong>. Our advisors bring deep expertise in large language models, multi-agent orchestration, and enterprise system integration — translating cutting-edge AI capability into measurable business outcomes.</p>
+    <p>Whether you are beginning your AI journey or scaling proven workflows into new domains, Rutherford provides the clarity, structure, and technical partnership to move with confidence.</p>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services">
+  <p class="section-label">Core Services</p>
+  <h2>What We Do</h2>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <h3>AI Workflow Strategy &amp; Roadmapping</h3>
+      <p>We assess your current operations, identify high-value automation opportunities, and deliver a phased AI agent roadmap aligned to your business objectives and technology stack.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <h3>Multi-Agent Architecture Design</h3>
+      <p>We design orchestration frameworks where specialized AI agents collaborate — routing tasks, resolving ambiguity, and escalating intelligently — to deliver reliable, auditable outcomes at scale.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <h3>Systems Integration &amp; Deployment</h3>
+      <p>Our engineers integrate AI agents with your existing enterprise systems: CRMs, ERPs, e-commerce platforms, data warehouses, and IoT infrastructure — with minimal disruption to live operations.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <h3>Team Enablement &amp; Training</h3>
+      <p>We upskill your teams to own, manage, and evolve your AI workflows over time — building genuine internal capability rather than permanent dependency.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <h3>Governance, Risk &amp; Compliance Advisory</h3>
+      <p>We establish guardrails for responsible AI deployment — covering data privacy, model auditability, human-in-the-loop checkpoints, and regulatory alignment across jurisdictions.</p>
+    </div>
+    <div class="service-card">
+      <div class="service-icon">◈</div>
+      <h3>Ongoing Optimization &amp; Managed Advisory</h3>
+      <p>AI agents require continuous tuning. Our retainer advisory service monitors performance, adapts agents to evolving business needs, and keeps you ahead of the capability curve.</p>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="approach">
+  <p class="section-label">Our Method</p>
+  <h2>A Rigorous, Collaborative Engagement Model</h2>
+  <div class="approach-steps">
+    <div class="step">
+      <h4>Discover</h4>
+      <p>Immersive workshops with your stakeholders to map processes, surface pain points, and define AI agent opportunities with the clearest ROI potential.</p>
+    </div>
+    <div class="step">
+      <h4>Design</h4>
+      <p>Architecture blueprints for agent workflows — including data flows, tool integrations, decision logic, and human oversight structures — reviewed collaboratively before any build begins.</p>
+    </div>
+    <div class="step">
+      <h4>Prototype</h4>
+      <p>Rapid proof-of-concept agents deployed in sandbox environments, tested against real data, and iterated with your team before full production commitment.</p>
+    </div>
+    <div class="step">
+      <h4>Deploy</h4>
+      <p>Staged production rollout with rigorous monitoring, fallback protocols, and performance benchmarking — ensuring stability from day one.</p>
+    </div>
+    <div class="step">
+      <h4>Evolve</h4>
+      <p>Continuous improvement cycles that incorporate operational feedback, new model capabilities, and shifting business priorities to keep your agents performing at their peak.</p>
+    </div>
+  </div>
+</section>
+
+<!-- DOMAINS -->
+<section class="domains">
+  <p class="section-label">Practice Domains</p>
+  <h2>Where We Apply Our Expertise</h2>
+  <div class="domain-list">
+    <div class="domain-item">
+      <div class="domain-name"><span class="icon">✉</span><h3>Email &amp; Communications</h3></div>
+      <p class="domain-desc">AI agents that triage, draft, route, and respond to high-volume email — integrating with CRM and ticketing systems to deliver intelligent, context-aware communication at scale. From customer support automation to executive inbox management.</p>
+    </div>
+    <div class="domain-item">
+      <div class="domain-name"><span class="icon">⬡</span><h3>E-Commerce OmniChannel</h3></div>
+      <p class="domain-desc">Unified AI agent layers across web, mobile, marketplace, and in-store channels — personalizing product discovery, automating order workflows, managing returns, and synchronizing inventory signals in real time across every customer touchpoint.</p>
+    </div>
+    <div class="domain-item">
+      <div class="domain-name"><span class="icon">⬚</span><h3>Document Intelligence</h3></div>
+      <p class="domain-desc">Agents that read, extract, classify, and act on structured and unstructured documents — contracts, invoices, compliance filings, technical manuals, and more — eliminating manual review bottlenecks and enabling instant, audit-ready decision making.</p>
+    </div>
+    <div class="domain-item">
+      <div class="domain-name"><span class="icon">◉</span><h3>Analytics &amp; Business Intelligence</h3></div>
+      <p class="domain-desc">Conversational AI agents that query your data infrastructure, surface anomalies, generate narrative reports, and recommend actions — making sophisticated analytics accessible to every decision-maker, not just data specialists.</p>
+    </div>
+    <div class="domain-item">
+      <div class="domain-name"><span class="icon">⚙</span><h3>Manufacturing &amp; Industrial Operations</h3></div>
+      <p class="domain-desc">AI agents integrated with SCADA, MES, and IoT sensor networks to optimize production scheduling, predict equipment failures, manage quality control workflows, and automate compliance documentation on the factory floor and beyond.</p>
+    </div>
+    <div class="domain-item">
+      <div class="domain-name"><span class="icon">◭</span><h3>Mixed Reality (MR) Environments</h3></div>
+      <p class="domain-desc">AI agents embedded within AR and VR applications — delivering real-time contextual guidance for technicians, powering immersive training simulations, enabling hands-free operational control, and bridging physical and digital workspaces through intelligent spatial interfaces.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section class="contact" id="contact">
+  <p class="section-label">Get in Touch</p>
+  <h2>Request an Advisory Session</h2>
+
+  <div class="contact-inner">
+
+    <div class="contact-info">
+      <h3>Let's build something remarkable together.</h3>
+      <p>Every engagement begins with a focused discovery conversation. Tell us about your organization and the challenges you're looking to solve — we'll follow up within one business day to schedule your complimentary advisory session.</p>
+      <div class="contact-detail">
+        <div class="contact-detail-item">
+          <span class="detail-icon">✉</span>
+          <span>advisory@rutherfordai.com</span>
+        </div>
+        <div class="contact-detail-item">
+          <span class="detail-icon">◉</span>
+          <span>Available globally — remote-first engagements</span>
+        </div>
+        <div class="contact-detail-item">
+          <span class="detail-icon">◈</span>
+          <span>Response within 1 business day</span>
+        </div>
+        <div class="contact-detail-item">
+          <span class="detail-icon">⚙</span>
+          <span>NDA available upon request</span>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="advisory-form" id="advisoryForm">
+
+        <div class="form-row">
+          <div class="field">
+            <label for="firstName">First Name</label>
+            <input type="text" id="firstName" placeholder="Jane" autocomplete="given-name">
+          </div>
+          <div class="field">
+            <label for="lastName">Last Name</label>
+            <input type="text" id="lastName" placeholder="Smith" autocomplete="family-name">
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="email">Work Email</label>
+            <input type="email" id="email" placeholder="jane@company.com" autocomplete="email">
+          </div>
+          <div class="field">
+            <label for="company">Company</label>
+            <input type="text" id="company" placeholder="Acme Corp" autocomplete="organization">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="role">Your Role</label>
+          <select id="role">
+            <option value="" disabled selected>Select your role…</option>
+            <option>C-Suite / Executive Leadership</option>
+            <option>VP / Director</option>
+            <option>Head of Product / Technology</option>
+            <option>Operations Lead</option>
+            <option>Engineering Manager</option>
+            <option>Consultant / Advisor</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label>Domains of Interest</label>
+          <div class="checkbox-group">
+            <label class="checkbox-label"><input type="checkbox" value="email"> Email &amp; Communications</label>
+            <label class="checkbox-label"><input type="checkbox" value="ecommerce"> E-Commerce OmniChannel</label>
+            <label class="checkbox-label"><input type="checkbox" value="documents"> Document Intelligence</label>
+            <label class="checkbox-label"><input type="checkbox" value="analytics"> Analytics &amp; Business Intelligence</label>
+            <label class="checkbox-label"><input type="checkbox" value="manufacturing"> Manufacturing &amp; Industrial Operations</label>
+            <label class="checkbox-label"><input type="checkbox" value="mr"> Mixed Reality (MR) Environments</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="engagementType">Engagement Type</label>
+          <select id="engagementType">
+            <option value="" disabled selected>What are you looking for?</option>
+            <option>Strategic Advisory (one-off)</option>
+            <option>Workflow Architecture Design</option>
+            <option>Proof-of-Concept Build</option>
+            <option>Full Deployment Partnership</option>
+            <option>Ongoing Managed Advisory</option>
+            <option>Team Training &amp; Enablement</option>
+            <option>Not sure yet — I'd like to explore</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="message">Tell Us About Your Challenge</label>
+          <textarea id="message" placeholder="Describe what you're trying to solve, or share any relevant context about your current environment and goals…"></textarea>
+        </div>
+
+        <div class="submit-row">
+          <button class="btn-submit" onclick="submitForm()">Submit Request</button>
+          <span class="form-note">Your information is kept strictly confidential</span>
+        </div>
+
+      </div>
+
+      <div class="form-success" id="formSuccess">
+        <h4>Thank you — we've received your request.</h4>
+        <p>A member of the Rutherford team will be in touch within one business day to schedule your advisory session.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta">
+  <p class="section-label" style="justify-content:center;">The Future Is Agentic</p>
+  <h2>Ready to Build What's Next?</h2>
+  <p>Every enterprise is at a different stage of its AI journey. Tell us where you are, and we'll show you what intelligent agent workflows can unlock.</p>
+  <a class="btn" href="#contact">Begin the Conversation</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span><strong>Rutherford AI Agents</strong></span>
+  <span>AI Workflow Consulting &amp; Advisory</span>
+  <span>© 2026 Rutherford AI Agents. All rights reserved.</span>
+</footer>
+
+<script>
+  function submitForm() {
+    const firstName = document.getElementById('firstName').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const required = [
+      { el: document.getElementById('firstName'), val: firstName },
+      { el: document.getElementById('email'),     val: email },
+      { el: document.getElementById('message'),   val: message },
+    ];
+    let valid = true;
+    required.forEach(({ el, val }) => {
+      if (!val) {
+        valid = false;
+        el.style.borderColor = 'rgba(220,80,120,0.7)';
+        el.style.boxShadow   = '0 0 0 3px rgba(220,80,120,0.12)';
+        el.addEventListener('input', () => {
+          el.style.borderColor = '';
+          el.style.boxShadow   = '';
+        }, { once: true });
+      }
+    });
+    if (!valid) return;
+    document.getElementById('advisoryForm').style.display = 'none';
+    const success = document.getElementById('formSuccess');
+    success.style.display = 'block';
+    success.style.animation = 'fadeUp 0.6s ease both';
+  }
+</script>
+</body>
+</html>
